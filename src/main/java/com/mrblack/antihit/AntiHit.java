@@ -36,7 +36,7 @@ public class AntiHit extends Module {
         if (attacker == null || cooldown > 0) return;
 
         // Move diagonally backward relative to the closest player.
-        Vec3d away = mc.player.getPos().subtract(attacker.getPos());
+        Vec3d away = new Vec3d(mc.player.getX() - attacker.getX(), 0, mc.player.getZ() - attacker.getZ());
         away = new Vec3d(away.x, 0, away.z);
         if (away.lengthSquared() < 1.0E-6) return;
         away = away.normalize();
